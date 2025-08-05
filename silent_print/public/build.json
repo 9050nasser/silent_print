@@ -1,0 +1,5 @@
+{
+    "/js/silent_print.min.js": [
+        "public/js/silent_print.js"
+    ]
+}

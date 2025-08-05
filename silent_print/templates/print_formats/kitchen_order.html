@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: sans-serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 10px;
+            direction: rtl;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .order-info {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .order-info p {
+            margin: 2px 0;
+        }
+
+        table.items {
+            width: 100%;
+            border-collapse: collapse;
+            border-top: 1px dashed #000;
+            margin-top: 10px;
+        }
+
+        table.items th, table.items td {
+            padding: 6px;
+            border-bottom: 1px dashed #ccc;
+            text-align: center;
+        }
+
+        table.items th {
+            background-color: #f9f9f9;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>{{doc.printer_code}}</h2>
+</div>
+
+<div class="order-info">
+    <p>رقم الطاولة: {{ doc.table_description }}</p>
+    <p>رقم الطلب: {{ doc.order_id }}</p>
+    <p>التاريخ: {{ frappe.utils.now_datetime().strftime('%Y-%m-%d %H:%M') }}</p>
+</div>
+
+<table class="items">
+    <thead>
+        <tr>
+            <th>الصنف</th>
+            <th>الكمية</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in doc["items"] %}
+        <tr>
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.qty }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="footer">
+    تم توليد الطلب تلقائيًا - لا يُستخدم للفوترة
+</div>
+
+</body>
+</html>
